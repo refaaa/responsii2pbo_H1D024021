@@ -1,0 +1,27 @@
+Pertanyaan Refleksi
+Setelah menyelesaikan kode, jawab pertanyaan berikut:
+
+1. Apa fungsi keyword 'extends' dalam deklarasi class Java?
+2. Jelaskan perbedaan antara Method Overloading (yang ada di latihan sebelumnya) dengan Method Overriding (yang ada di latihan ini)!
+3. Apa kegunaan keyword 'super' di dalam constructor subclass (Manajer)?
+4. Jika variabel di class Karyawan diubah access modifier-nya menjadi 'private', apa yang akan terjadi pada class Manajer? Bagaimana solusinya?
+5. Mengapa kita perlu menggunakan Inheritance? Apa keuntungan utamanya dibandingkan membuat dua class yang terpisah sama sekali (misal class Karyawan dan class Manajer dibuat terpisah tanpa hubungan)?
+
+Jawaban:
+1.
+extends digunakan untuk mewarisi (inherit) sifat dan perilaku dari class lain.
+contoh:
+ class Manajer extends Karyawan { }
+Artinya Manajer adalah turunan dari Karyawan, sehingga bisa memakai atribut dan method milik Karyawan.
+2.
+3.
+super digunakan untuk memanggil constructor milik parent class agar atribut dari parent terinisialisasi terlebih dahulu.
+4.
+Maka class Manajer tidak bisa mengakses langsung variabel tersebut.
+Solusinya:
+Gunakan getter (dan setter jika perlu) di class Karyawan.
+5.
+Mengurangi duplikasi kode
+Mudah dikembangkan
+Membuat struktur program lebih rapi
+Mendukung konsep reusability (kode bisa dipakai ulang)

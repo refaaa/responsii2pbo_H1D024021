@@ -1,0 +1,59 @@
+SOAL PENGAYAAN (Refleksi Polimorfisme)
+Jawablah pertanyaan berikut:
+1. Apa yang dimaksud dengan polimorfisme dalam OOP? Jelaskan bagaimana metode override bekerja.
+2. Mengapa array bertipe DefaultMesin dapat menyimpan objek MesinMotor dan MesinTraktor?
+3. Apa perbedaan override dan overload?
+4. Apa keuntungan menggunakan polimorfisme dalam sistem inventaris seperti contoh di atas?
+5. Bagaimana cara kerja dynamic dispatch pada Java saat memanggil method override?
+
+Jawaban
+1.
+Polimorfisme berarti satu referensi dapat merujuk ke banyak bentuk objek.
+Dalam OOP, khususnya Java:
+    1. Objek dari subclass dapat diperlakukan sebagai objek superclass-nya.
+    2. Pemanggilan method akan menyesuaikan dengan tipe objek sebenarnya, bukan tipe referensi.
+
+Override
+Method overriding terjadi ketika:
+    1. Subclass membuat method dengan nama, parameter, dan return value yang sama dengan method di superclass.
+    2. Subclass menuliskan ulang cara kerjanya (implementasi baru).
+
+Ketika objek mesinMotor disimpan dalam referensi defaultMesin, method yang dipanggil tetap milik mesinMotor, bukan defaultMesin.
+
+2.
+karena MesinMotor dan MesinTraktor adalah subclass dari DefaultMesin, Dalam pewarisan (inheritance), subclass dianggap sebagai “is-a” hubungan.
+Artinya:
+MesinMotor is a DefaultMesin
+MesinTraktor is a DefaultMesin
+
+3.
+- Override sebuah metode yang dipakai untuk kelas induk atau superclass dan nantinya akan dipakai untuk mendefinisikan ulang dengan kelas turunan atau subclass menggunakan nama metode serta parameter-parameter yang sama,
+    sehingga ketika seorang programmer akan menulis metode yang telah di-Overriding maka metode yang dipanggil adalah dari kelas turunan.
+    - Dalam Overriding tidak terdapat satu kelas.
+    - Nama metode tidak dalam satu kelas.
+    - tidak menggunakan parameter pada satu kelas.
+    - Jumlah parameter sama.
+- Overloading adalah sebuah metode yang bisa membuat dua atu lebih metode dengan nama yang sama dalam sebuah kelas, namun tipe dan jumlah argumennya harus berbeda satu sama lain.
+- Nama metode dalam satu kelas pada metode Overloading sama.
+- Jumlah parameter pada satu kelas di metode Overloading berbeda.
+- Jumlah parameter pada kelas pada metode Overloading adalah berbeda.
+
+4.
+1. Penyimpanan lebih fleksibel
+Semua mesin dengan karakteristik berbeda dapat disimpan dalam satu array DefaultMesin[].
+2. Pemanggilan method otomatis sesuai jenis objek
+MesinMotor dan MesinTraktor dapat memiliki implementasi nilaiPerforma() yang berbeda.
+3. Kode lebih mudah dikembangkan
+Jika ada jenis mesin baru, cukup buat subclass tanpa mengubah kode utama.
+4. Mengurangi if-else/switch
+Tidak perlu membuat logika manual untuk mengecek tipe mesin.
+5. Lebih mudah di-maintain
+Kode lebih rapi dan terstruktur karena setiap subclass menangani perilaku spesifiknya.
+
+5.
+Dynamic Dispatch adalah mekanisme Java untuk memilih method mana yang dipanggil saat runtime, bukan saat compile.
+cara kerjanya:
+1. memanggil method lewat referensi superclass
+2. Java melihat objek sebenarnya (mesinMotor), bukan tipe referensinya
+3. Java mengecek tabel method di objek sebenarnya, lalu mengeksekusi.
+4. Proses ini terjadi setiap kali method override dipanggil.
